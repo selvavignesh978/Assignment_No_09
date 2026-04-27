@@ -1,295 +1,246 @@
-/* ==========================================
-   PHONE BOOK APP - CUSTOM CSS
-   ========================================== */
-
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-:root {
-    --primary-color: #0d6efd;
-    --secondary-color: #6c757d;
-    --success-color: #198754;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --light-bg: #f8f9fa;
-    --dark-text: #212529;
-    --white: #ffffff;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    --radius: 15px;
-    --transition: all 0.3s ease;
-}
-
-/* ==========================================
-   GLOBAL STYLES
-   ========================================== */
-
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
-
 body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+    background: linear-gradient(135deg, #e0f7fa, #f1f8ff);
     min-height: 100vh;
-    color: var(--dark-text);
+    color: #333;
 }
-
-/* ==========================================
-   HEADER
-   ========================================== */
-
+/* Header */
 header {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 25px;
+    text-align: center;
+    font-weight: bold;
+    background: linear-gradient(135deg, #0d47a1, #1976d2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
-
 header h1 {
     font-size: 2.5rem;
-    font-weight: 700;
     letter-spacing: 1px;
-    margin: 0;
 }
 
-/* ==========================================
-   SEARCH SECTION
-   ========================================== */
-
-.search-section {
-    margin-bottom: 2rem;
+header:hover {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: #000;
+    transition: 0.4s;
 }
 
-.search-section .input-group {
-    box-shadow: var(--shadow);
-    border-radius: var(--radius);
-    overflow: hidden;
+/* Main Layout */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
 }
-
-.search-section input {
-    border: none;
-    padding: 15px 20px;
+/* Sections */
+section {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+/* Search Section */
+#searchInput {
+    width: 75%;
+    padding: 14px;
+    border: 2px solid #1976d2;
+    border-radius: 10px;
+    outline: none;
     font-size: 1rem;
 }
 
-.search-section input:focus {
-    box-shadow: none;
-    border-color: var(--primary-color);
-}
-
-.search-section button {
-    background: var(--primary-color);
-    color: var(--white);
+section button[type="button"] {
+    padding: 14px 25px;
+    margin-left: 10px;
     border: none;
-    padding: 0 30px;
-    font-weight: 600;
-    transition: var(--transition);
+    border-radius: 10px;
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.search-section button:hover {
-    background: #0b5ed7;
+section button[type="button"]:hover {
+    background: #0d47a1;
+}
+/* Form Styling */
+#contactForm label {
+    display: inline-block;
+    width: 160px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #0d47a1;
 }
 
-/* ==========================================
-   FORM SECTION
-   ========================================== */
-
-.form-section .card {
-    border: none;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-}
-
-.form-section input {
-    padding: 14px 18px;
-    border-radius: 12px;
-    border: 2px solid #dee2e6;
-    transition: var(--transition);
-}
-
-.form-section input:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
-}
-
-/* ==========================================
-   BUTTONS
-   ========================================== */
-
-.btn {
-    border-radius: 12px;
-    font-weight: 600;
+#contactForm input {
+    width: calc(100% - 180px);
     padding: 12px;
-    transition: var(--transition);
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
 }
 
-.btn:hover {
+#contactForm input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 8px rgba(25, 118, 210, 0.3);
+}
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0 20px;
+    border: 2px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
     transform: translateY(-2px);
 }
 
-/* ==========================================
-   CONTACT CARD
-   ========================================== */
-
-.contact-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 25px;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-    height: 100%;
+input::placeholder {
+    color: #999;
+    font-style: italic;
 }
 
-.contact-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(
-        90deg,
-        var(--primary-color),
-        #6610f2
-    );
+input:hover {
+    border-color: #86b7fe;
+}
+/* Fix CTA Button Container */
+.ctaBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+
+/* Style Buttons Inside CTA Container */
+.ctaBtn button {
+    min-width: 150px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+/* Button Group */
+#contactForm div {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#saveBtn,
+#cancelBtn {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+#saveBtn {
+    background: #28a745;
+    color: white;
+}
+
+#saveBtn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+#cancelBtn {
+    background: #dc3545;
+    color: white;
+}
+
+#cancelBtn:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+/* Contact List */
+.card{
+    width: fit-content;
+    height: auto;
+    padding: 3px;
+}
+#contactList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 6px solid #1976d2;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
 }
 
 .contact-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 .contact-card h3 {
-    color: var(--primary-color);
-    font-size: 1.4rem;
-    font-weight: 700;
+    color: #0d47a1;
     margin-bottom: 15px;
 }
 
 .contact-card p {
-    font-size: 1rem;
-    margin-bottom: 10px;
-    color: #495057;
+    margin: 8px 0;
+    font-size: 0.95rem;
 }
-
-/* ==========================================
-   CONTACT ACTIONS
-   ========================================== */
-
-.contact-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.contact-actions button {
-    flex: 1;
-    border: none;
-    padding: 10px;
-    border-radius: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.edit-btn {
-    background: var(--warning-color);
-    color: #000;
-}
-
-.edit-btn:hover {
-    background: #ffca2c;
-    transform: scale(1.03);
-}
-
-.delete-btn {
-    background: var(--danger-color);
-    color: var(--white);
-}
-
-.delete-btn:hover {
-    background: #bb2d3b;
-    transform: scale(1.03);
-}
-
-/* ==========================================
-   ALERT MESSAGE
-   ========================================== */
-
-.custom-alert {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
-    padding: 15px 25px;
-    border-radius: 12px;
-    color: var(--white);
-    font-weight: 600;
-    box-shadow: var(--shadow);
-    animation: slideIn 0.4s ease;
-}
-
-.custom-alert.success {
-    background: var(--success-color);
-}
-
-.custom-alert.error {
-    background: var(--danger-color);
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(100%);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* ==========================================
-   EMPTY STATE
-   ========================================== */
-
-#contactList .text-center {
-    background: var(--white);
-    padding: 50px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-/* ==========================================
-   RESPONSIVE DESIGN
-   ========================================== */
-
+/* Responsive Design */
 @media (max-width: 768px) {
-    header h1 {
-        font-size: 2rem;
+    #searchInput {
+        width: 100%;
+        margin-bottom: 15px;
     }
 
-    .contact-actions {
-        flex-direction: column;
+    section button[type="button"] {
+        width: 100%;
+        margin-left: 0;
     }
 
-    .d-flex.gap-3 {
-        flex-direction: column;
+    #contactForm label {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    #contactForm input {
+        width: 100%;
     }
 }
-
+/* Mobile Responsive */
 @media (max-width: 576px) {
-    .container {
-        padding: 0 15px;
+    .ctaBtn {
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .search-section button {
-        padding: 0 20px;
-    }
-
-    .contact-card {
-        padding: 20px;
+    .ctaBtn button {
+        width: 100%;
     }
 }
