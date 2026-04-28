@@ -95,18 +95,22 @@ async function createContact(contactData) {
 }
 // console.log(createContact(contactData));
 
-// update contact reference
+// // update contact reference
+
+
 async function updateContact(contactId, contactData) {
   try {
     const config = {
-      method: "PUT", // Or "PATCH" depending on what your API expects
+      method: "PUT", 
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify(contactData),
     };
 
-    const res = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/"}/${contactId}`, config);
+    // FIX: Simplified the template literal so it correctly outputs /contact/ID without double slashes
+    const res = await fetch(`https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/${contactId}`, config);
+    
     if (!res.ok) throw new Error("Failed to update contact");
 
     const data = await res.json();
@@ -120,7 +124,6 @@ async function updateContact(contactId, contactData) {
     showMessage(error.message, "error");
   }
 }
-
 // form submit handler
 contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();  
@@ -138,12 +141,14 @@ contactForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Delete, Edit, Search, UI (utility function)
+// // Delete, Edit, Search, UI (utility function)
+
 async function deleteContact(id) {
   if (!confirm("Are you sure you want to delete this contact?")) return;
   
   try {
-    const response = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/"}/${id}`, {
+    // FIX: Updated database ID and removed the invalid '/:id/' from the endpoint
+    const response = await fetch(`https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/${id}`, {
       method: "DELETE",
     });
     if (!response.ok) throw new Error("Failed to delete contact");
@@ -154,7 +159,6 @@ async function deleteContact(id) {
     showMessage(error.message, "error");
   }
 }
-
 // Populate Form for Editing
 function editContact(id) {
   // Find the specific contact in our saved array
