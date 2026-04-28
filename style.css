@@ -5,7 +5,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 body {
-    background: linear-gradient(135deg, #e0f7fa, #f1f8ff);
+    background: linear-gradient(135deg, hsl(187, 72%, 93%), #f1f8ff);
     min-height: 100vh;
     color: #333;
 }

@@ -21,7 +21,7 @@ async function displayContacts(filteredData = null) {
   try{
     // if condition is applied and fetch all data
     if(!filteredData){
-      const res = await fetch("https://api-mockforge.onrender.com/api/databases/69ed96a5e287e033f177cef8/resources/Contacts");
+      const res = await fetch("https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact");
       if(!res.ok) throw new Error ("failed to loaded contacts");
       const rawData = await res . json();
       // Hadling to API response structures
@@ -79,7 +79,7 @@ async function createContact(contactData) {
       },
       body: JSON.stringify(contactData),
     };
-    const res = await fetch("https://api-mockforge.onrender.com/api/databases/69ed96a5e287e033f177cef8/resources/Contacts", config);
+    const res = await fetch("https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact", config);
     if (!res.ok) throw new Error("Failed to add contact");
     
     const data = await res.json();
@@ -106,7 +106,7 @@ async function updateContact(contactId, contactData) {
       body: JSON.stringify(contactData),
     };
 
-    const res = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69ed96a5e287e033f177cef8/resources/Contacts/"}/${contactId}`, config);
+    const res = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/"}/${contactId}`, config);
     if (!res.ok) throw new Error("Failed to update contact");
 
     const data = await res.json();
@@ -143,7 +143,7 @@ async function deleteContact(id) {
   if (!confirm("Are you sure you want to delete this contact?")) return;
   
   try {
-    const response = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69ed96a5e287e033f177cef8/resources/Contacts/"}/${id}`, {
+    const response = await fetch(`${"https://api-mockforge.onrender.com/api/databases/69f078982c9134e30a4486e3/resources/contact/"}/${id}`, {
       method: "DELETE",
     });
     if (!response.ok) throw new Error("Failed to delete contact");
